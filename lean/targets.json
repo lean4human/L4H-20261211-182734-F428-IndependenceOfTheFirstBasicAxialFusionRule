@@ -24,6 +24,30 @@
           "value": "确定在规定一般本原轴代数的融合条件时，第一条基本融合规则能否由其余两条推出。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero eigenspaces and finite generating sets are allowed. The third rule omits zero and one. Applying its preceding broader wording at zero would entail the first rule directly.",
+        "correspondence": {
+          "conclusion": "At one generating axis the product of two vectors in the zero eigenspace leaves that eigenspace.",
+          "correspondence": "Existence of these witnesses answers the implication question negatively. The three fusion rules are interpreted through the same eigenspaces and multiplication as in Rowen’s definitions.",
+          "definitions": "Section Two sets the coefficient domain and separates spectral scalars by units. Definitions and notation Two point One specifies axes, eigenspaces, primitivity and countable generation.",
+          "hypotheses": "The target chooses a faithful commutative bilinear algebra over a commutative Noetherian integral domain in which two is invertible. The axes share a finite scalar set with unit differences, and each chosen axis satisfies the second and third rules.",
+          "reviewer": "site-review-Eepq9AIMTcXT7YeppFNQxOvXncTBjXKhoGTbaAW_C8o",
+          "scope": "The third rule uses the explicitly restricted range in the explanatory sentence of Remark Two point Three. The general coefficient domain belongs to Section Two. The field convention applies from Section Four onward.",
+          "source_statement": "Rowen asks in Remark Two point Five whether the first basic fusion rule follows from the second and third in other primitive axial algebras after discussing the field case of Jordan type."
+        },
+        "dependencies": "The additive group and module determine submodules, spans and endomorphisms. The same chosen multiplication determines all left multiplications. The unit differences and annihilating product give the eigenspace decomposition described in Proposition Two point Seven.",
+        "domains": "The base is a commutative Noetherian integral domain and the carrier is a faithful module with a commutative bilinear product. The generating set is countable and the common spectral list is finite and duplicate free.",
+        "evidence": {
+          "audit_sha256": "e9f14fdd2f420c7f39d3187aeb2c6206b3e8104b995859a6c2626ccce9700fff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea545ab4a5430d24884c56fff602160073a93759dad4f9160da56ecc63969052"
+        },
+        "nonvacuity": "The second and third rules are compatible with the axis conditions. For instance the rational field with its identity as generating axis and spectral values zero and one satisfies these premises. The requested failure must be witnessed by actual vectors at a generating axis.",
+        "preparer": "site-publication-9ce913ee371c7eabf403ed744a96d2482bbbf149",
+        "reviewer": "site-review-Eepq9AIMTcXT7YeppFNQxOvXncTBjXKhoGTbaAW_C8o",
+        "source_sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac",
+        "target_digest": "98d8f5c17a8ee9815aae5a13a73730b44e0ac8214cd8027cf3b49f336cefbbe1"
+      },
       "source": {
         "authors": [
           "Louis Halle Rowen"
@@ -34,7 +58,7 @@
         "revision": "9ce913ee371c7eabf403ed744a96d2482bbbf149",
         "sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98d8f5c17a8ee9815aae5a13a73730b44e0ac8214cd8027cf3b49f336cefbbe1"
     }
   }
