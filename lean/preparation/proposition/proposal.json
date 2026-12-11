@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C$ be a commutative Noetherian integral domain in which $2$ is a unit. Let $S\\subseteq C$ be finite, contain $0$ and $1$, and have $\\mu-\\nu$ a unit whenever $\\mu,\\nu\\in S$ are distinct. Let $A$ be a faithful commutative $C$-algebra with bilinear multiplication, with no required multiplication identity or associativity. A countable set $X\\subseteq A$ must generate $A$ under $C$-linear combinations and multiplication.",
+      "id": "base-and-spectrum",
+      "lean_fragment": "          IsDomain C ∧ IsNoetherianRing C ∧ IsUnit (2 : C) ∧ FaithfulSMul C A ∧\n          S.Nodup ∧ 0 ∈ S ∧ 1 ∈ S ∧\n          (∀ r ∈ S, ∀ s ∈ S, r ≠ s → IsUnit (r - s)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be a commutative Noetherian integral domain in which $2$ is a unit. Let $S\\subseteq C$ be finite, contain $0$ and $1$, and have $\\mu-\\nu$ a unit whenever $\\mu,\\nu\\in S$ are distinct. Let $A$ be a faithful commutative $C$-algebra with bilinear multiplication, with no required multiplication identity or associativity. A countable set $X\\subseteq A$ must generate $A$ under $C$-linear combinations and multiplication.",
+      "id": "algebra-multiplication",
+      "lean_fragment": "    ∃ (A : Type) (addCommGroupA : AddCommGroup A),\n      letI : AddCommGroup A := addCommGroupA\n      ∃ moduleA : Module C A,\n        letI : Module C A := moduleA\n        ∃ (L : A →ₗ[C] Module.End C A) (S : List C) (X : Set A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be a commutative Noetherian integral domain in which $2$ is a unit. Let $S\\subseteq C$ be finite, contain $0$ and $1$, and have $\\mu-\\nu$ a unit whenever $\\mu,\\nu\\in S$ are distinct. Let $A$ be a faithful commutative $C$-algebra with bilinear multiplication, with no required multiplication identity or associativity. A countable set $X\\subseteq A$ must generate $A$ under $C$-linear combinations and multiplication.",
+      "id": "countable-generation",
+      "lean_fragment": "          (∀ x y : A, L x y = L y x) ∧ X.Countable ∧\n          (∀ U : Submodule C A, X ⊆ (U : Set A) →\n            (∀ x ∈ U, ∀ y ∈ U, L x y ∈ U) → U = ⊤) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\in X$, let $L_a(z)=az$, let $A_\\rho(a)=\\{z\\in A:L_a(z)=\\rho z\\}$, and let $A_{0,1}(a)=A_0(a)+A_1(a)$. Each $a\\in X$ is a nonzero idempotent with $A_1(a)=Ca$ and",
+      "id": "eigenspaces-and-sum",
+      "lean_fragment": "          let E := fun (a : A) (r : C) => Module.End.eigenspace (L a) r\n          let B := fun (a : A) => E a 0 ⊔ E a 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\in X$, let $L_a(z)=az$, let $A_\\rho(a)=\\{z\\in A:L_a(z)=\\rho z\\}$, and let $A_{0,1}(a)=A_0(a)+A_1(a)$. Each $a\\in X$ is a nonzero idempotent with $A_1(a)=Ca$ and\n$$\n\\prod_{\\rho\\in S}(L_a-\\rho\\operatorname{Id}_A)=0.\n$$",
+      "id": "annihilating-polynomial",
+      "lean_fragment": "          let annihilator := fun (a : A) =>\n            S.foldr\n              (fun r (product : Module.End C A) =>\n                (L a - r • (LinearMap.id : Module.End C A)).comp product)\n              (LinearMap.id : Module.End C A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\in X$, let $L_a(z)=az$, let $A_\\rho(a)=\\{z\\in A:L_a(z)=\\rho z\\}$, and let $A_{0,1}(a)=A_0(a)+A_1(a)$. Each $a\\in X$ is a nonzero idempotent with $A_1(a)=Ca$ and\n$$\n\\prod_{\\rho\\in S}(L_a-\\rho\\operatorname{Id}_A)=0.\n$$\nThe eigenspaces may be zero. Products of subspaces denote the linear spans of pairwise products.",
+      "id": "primitive-axes",
+      "lean_fragment": "          (∀ a ∈ X, a ≠ 0 ∧ L a a = a ∧ annihilator a = 0 ∧\n            E a 1 = Submodule.span C ({a} : Set A)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $A_{0,1}(a)$ is a $C$-subalgebra of $A$.",
+      "id": "second-rule",
+      "lean_fragment": "          (∀ a ∈ X,\n            (∀ x ∈ B a, ∀ y ∈ B a, L x y ∈ B a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For each $\\rho\\in S\\setminus\\{0,1\\}$, $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$.",
+      "id": "third-rule",
+      "lean_fragment": "          (∀ a ∈ X,\n            (∀ x ∈ B a, ∀ y ∈ B a, L x y ∈ B a) ∧\n            (∀ r ∈ S, r ≠ 0 → r ≠ 1 →\n              ∀ x ∈ B a, ∀ y ∈ E a r, L x y ∈ E a r)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rowen asks whether the second and third basic fusion rules imply the first for primitive axial algebras beyond the case of Jordan type over a field. At a generating axis $a\\in X$, the three rules are as follows.\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$.\n2. $A_{0,1}(a)$ is a $C$-subalgebra of $A$.\n3. For each $\\rho\\in S\\setminus\\{0,1\\}$, $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$.\n\nThe Lean target asks for a counterexample. Rules two and three must hold at every $a\\in X$, and some $a\\in X$ must admit $x,y\\in A_0(a)$ with $xy\\notin A_0(a)$. Such an example lies outside the field case of Jordan type, which includes all three basic rules in Rowen's definition.",
+      "id": "first-rule-failure",
+      "lean_fragment": "          (∃ a ∈ X, ∃ x ∈ E a 0, ∃ y ∈ E a 0, L x y ∉ E a 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rowen asks whether the second and third basic fusion rules imply the first for primitive axial algebras beyond the case of Jordan type over a field. At a generating axis $a\\in X$, the three rules are as follows.\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$.\n2. $A_{0,1}(a)$ is a $C$-subalgebra of $A$.\n3. For each $\\rho\\in S\\setminus\\{0,1\\}$, $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$.\n\nThe Lean target asks for a counterexample. Rules two and three must hold at every $a\\in X$, and some $a\\in X$ must admit $x,y\\in A_0(a)$ with $xy\\notin A_0(a)$. Such an example lies outside the field case of Jordan type, which includes all three basic rules in Rowen's definition.",
+      "id": "existential-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (C : Type) (commRingC : CommRing C),\n    letI : CommRing C := commRingC\n    ∃ (A : Type) (addCommGroupA : AddCommGroup A),\n      letI : AddCommGroup A := addCommGroupA\n      ∃ moduleA : Module C A,\n        letI : Module C A := moduleA\n        ∃ (L : A →ₗ[C] Module.End C A) (S : List C) (X : Set A),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ce913ee371c7eabf403ed744a96d2482bbbf149",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a primitive axial algebra where the second and third rules hold at every generating axis and the first rule fails at one. The third rule concerns the spectral values other than zero and one.",
+      "credit": "Louis Halle Rowen posed the general question in Remark Two point Five of The Axial Radical. He credits his earlier work Axial Identities for the implication in the primitive Jordan type case over a field.",
+      "motivation": "The dependence of the basic fusion rules determines which multiplication assumptions are needed for a primitive axial algebra.",
+      "statement": "Rowen asks whether the second and third basic fusion rules imply the first for primitive axial algebras beyond the case of Jordan type over a field. At a generating axis $a\\in X$, the three rules are as follows.\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$.\n2. $A_{0,1}(a)$ is a $C$-subalgebra of $A$.\n3. For each $\\rho\\in S\\setminus\\{0,1\\}$, $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$.\n\nThe Lean target asks for a counterexample. Rules two and three must hold at every $a\\in X$, and some $a\\in X$ must admit $x,y\\in A_0(a)$ with $xy\\notin A_0(a)$. Such an example lies outside the field case of Jordan type, which includes all three basic rules in Rowen's definition.",
+      "title": "Independence of the First Basic Fusion Rule for Primitive Axial Algebras"
+    },
+    "zh": {
+      "contribution": "目标要求构造一个本原轴代数，使第二条和第三条在每个生成轴上都成立，而第一条在至少一个生成轴上失效。第三条适用于零与一以外的谱值。",
+      "credit": "路易斯·哈勒·罗文在《The Axial Radical》的评注二点五提出一般情形的问题。他将域上本原若尔当型情形的蕴含归于自己先前的《Axial Identities》。",
+      "motivation": "基本融合规则之间的蕴含关系决定了定义一般本原轴代数时需要施加哪些乘法条件。",
+      "statement": "Rowen 问，在域上的若尔当型情形之外，本原轴代数的第二、第三条基本融合规则是否蕴含第一条。对生成轴 $a\\in X$，三条规则如下。\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$。\n2. $A_{0,1}(a)$ 是 $A$ 的 $C$-子代数。\n3. 对每个 $\\rho\\in S\\setminus\\{0,1\\}$，都有 $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$。\n\nLean 目标要求给出反例。第二、第三条须在每个 $a\\in X$ 上成立，同时存在 $a\\in X$ 和 $x,y\\in A_0(a)$，使得 $xy\\notin A_0(a)$。按 Rowen 的定义，域上的若尔当型情形满足全部三条基本融合规则，因此这样的反例属于该情形之外。",
+      "title": "本原轴代数第一条基本融合规则的独立性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182734-F428-IndependenceOfTheFirstBasicAxialFusionRule",
+  "review_scope": {
+    "boundary_cases": "Zero eigenspaces and finite generating sets are allowed. The third rule omits zero and one. Applying its preceding broader wording at zero would entail the first rule directly.",
+    "correspondence": {
+      "conclusion": "At one generating axis the product of two vectors in the zero eigenspace leaves that eigenspace.",
+      "correspondence": "Existence of these witnesses answers the implication question negatively. The three fusion rules are interpreted through the same eigenspaces and multiplication as in Rowen’s definitions.",
+      "definitions": "Section Two sets the coefficient domain and separates spectral scalars by units. Definitions and notation Two point One specifies axes, eigenspaces, primitivity and countable generation.",
+      "hypotheses": "The target chooses a faithful commutative bilinear algebra over a commutative Noetherian integral domain in which two is invertible. The axes share a finite scalar set with unit differences, and each chosen axis satisfies the second and third rules.",
+      "reviewer": "site-review-Eepq9AIMTcXT7YeppFNQxOvXncTBjXKhoGTbaAW_C8o",
+      "scope": "The third rule uses the explicitly restricted range in the explanatory sentence of Remark Two point Three. The general coefficient domain belongs to Section Two. The field convention applies from Section Four onward.",
+      "source_statement": "Rowen asks in Remark Two point Five whether the first basic fusion rule follows from the second and third in other primitive axial algebras after discussing the field case of Jordan type."
+    },
+    "dependencies": "The additive group and module determine submodules, spans and endomorphisms. The same chosen multiplication determines all left multiplications. The unit differences and annihilating product give the eigenspace decomposition described in Proposition Two point Seven.",
+    "domains": "The base is a commutative Noetherian integral domain and the carrier is a faithful module with a commutative bilinear product. The generating set is countable and the common spectral list is finite and duplicate free.",
+    "nonvacuity": "The second and third rules are compatible with the axis conditions. For instance the rational field with its identity as generating axis and spectral values zero and one satisfies these premises. The requested failure must be witnessed by actual vectors at a generating axis.",
+    "preparer": "site-publication-9ce913ee371c7eabf403ed744a96d2482bbbf149",
+    "reviewer": "site-review-Eepq9AIMTcXT7YeppFNQxOvXncTBjXKhoGTbaAW_C8o",
+    "source_sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac",
+    "target_digest": "98d8f5c17a8ee9815aae5a13a73730b44e0ac8214cd8027cf3b49f336cefbbe1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Halle Rowen"
+    ],
+    "locator": "Remark Two point Five on printed page Three",
+    "path": "README.md",
+    "prior_credit": "Louis Halle Rowen posed the question and credited his work Axial Identities for the implication in the primitive Jordan type case over a field.",
+    "revision": "9ce913ee371c7eabf403ed744a96d2482bbbf149",
+    "sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac"
+  },
+  "source_digest": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac",
+  "sources": {
+    "README.md": {
+      "sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (C : Type) (commRingC : CommRing C),\n    letI : CommRing C := commRingC\n    ∃ (A : Type) (addCommGroupA : AddCommGroup A),\n      letI : AddCommGroup A := addCommGroupA\n      ∃ moduleA : Module C A,\n        letI : Module C A := moduleA\n        ∃ (L : A →ₗ[C] Module.End C A) (S : List C) (X : Set A),\n          let E := fun (a : A) (r : C) => Module.End.eigenspace (L a) r\n          let B := fun (a : A) => E a 0 ⊔ E a 1\n          let annihilator := fun (a : A) =>\n            S.foldr\n              (fun r (product : Module.End C A) =>\n                (L a - r • (LinearMap.id : Module.End C A)).comp product)\n              (LinearMap.id : Module.End C A)\n          IsDomain C ∧ IsNoetherianRing C ∧ IsUnit (2 : C) ∧ FaithfulSMul C A ∧\n          S.Nodup ∧ 0 ∈ S ∧ 1 ∈ S ∧\n          (∀ r ∈ S, ∀ s ∈ S, r ≠ s → IsUnit (r - s)) ∧\n          (∀ x y : A, L x y = L y x) ∧ X.Countable ∧\n          (∀ U : Submodule C A, X ⊆ (U : Set A) →\n            (∀ x ∈ U, ∀ y ∈ U, L x y ∈ U) → U = ⊤) ∧\n          (∀ a ∈ X, a ≠ 0 ∧ L a a = a ∧ annihilator a = 0 ∧\n            E a 1 = Submodule.span C ({a} : Set A)) ∧\n          (∀ a ∈ X,\n            (∀ x ∈ B a, ∀ y ∈ B a, L x y ∈ B a) ∧\n            (∀ r ∈ S, r ≠ 0 → r ≠ 1 →\n              ∀ x ∈ B a, ∀ y ∈ E a r, L x y ∈ E a r)) ∧\n          (∃ a ∈ X, ∃ x ∈ E a 0, ∃ y ∈ E a 0, L x y ∉ E a 0)\n",
+    "state": "preparing",
+    "target_digest": "98d8f5c17a8ee9815aae5a13a73730b44e0ac8214cd8027cf3b49f336cefbbe1"
+  },
+  "target_id": "proposition"
+}
