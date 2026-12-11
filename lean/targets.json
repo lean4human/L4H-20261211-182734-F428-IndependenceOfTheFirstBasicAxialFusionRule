@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182734-F428-IndependenceOfTheFirstBasicAxialFusionRule",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Rowen asks whether the second and third basic fusion rules imply the first for primitive axial algebras beyond the case of Jordan type over a field. At a generating axis $a\\in X$, the three rules are as follows.\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$.\n2. $A_{0,1}(a)$ is a $C$-subalgebra of $A$.\n3. For each $\\rho\\in S\\setminus\\{0,1\\}$, $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$.\n\nThe Lean target asks for a counterexample. Rules two and three must hold at every $a\\in X$, and some $a\\in X$ must admit $x,y\\in A_0(a)$ with $xy\\notin A_0(a)$. Such an example lies outside the field case of Jordan type, which includes all three basic rules in Rowen's definition.",
+          "title": "Independence of the First Basic Fusion Rule for Primitive Axial Algebras",
+          "value": "Determines whether the first basic fusion rule can be omitted when specifying the fusion assumptions for general primitive axial algebras."
+        },
+        "zh": {
+          "statement": "Rowen 问，在域上的若尔当型情形之外，本原轴代数的第二、第三条基本融合规则是否蕴含第一条。对生成轴 $a\\in X$，三条规则如下。\n\n1. $A_0(a)A_0(a)\\subseteq A_0(a)$。\n2. $A_{0,1}(a)$ 是 $A$ 的 $C$-子代数。\n3. 对每个 $\\rho\\in S\\setminus\\{0,1\\}$，都有 $A_{0,1}(a)A_\\rho(a)\\subseteq A_\\rho(a)$。\n\nLean 目标要求给出反例。第二、第三条须在每个 $a\\in X$ 上成立，同时存在 $a\\in X$ 和 $x,y\\in A_0(a)$，使得 $xy\\notin A_0(a)$。按 Rowen 的定义，域上的若尔当型情形满足全部三条基本融合规则，因此这样的反例属于该情形之外。",
+          "title": "本原轴代数第一条基本融合规则的独立性",
+          "value": "确定在规定一般本原轴代数的融合条件时，第一条基本融合规则能否由其余两条推出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Halle Rowen"
+        ],
+        "locator": "Remark Two point Five on printed page Three",
+        "path": "README.md",
+        "prior_credit": "Louis Halle Rowen posed the question and credited his work Axial Identities for the implication in the primitive Jordan type case over a field.",
+        "revision": "9ce913ee371c7eabf403ed744a96d2482bbbf149",
+        "sha256": "1403b0d4cc9b17e6af607f56439b361a2d2d94034e12c5108064039f82a06eac"
+      },
+      "state": "preparing",
+      "target_digest": "98d8f5c17a8ee9815aae5a13a73730b44e0ac8214cd8027cf3b49f336cefbbe1"
+    }
+  }
 }
